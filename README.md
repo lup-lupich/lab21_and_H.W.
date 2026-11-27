@@ -19,8 +19,107 @@
 
 ### Алгоритм
 1. **Начало**
-
-2. **Конец**
+2. Определение структуры product типа product_t с полями
+   - char `name[20]`
+   - char `date[20]`
+   - char `best_before_date[20]`
+   - float `price`
+   - int `series_number`
+3. Объявление прототипов функций
+4. Инициализация указателя на файл FILE* ptr_file = NULL
+5. Объявление и инициализация переменных 
+   - char `fname[30]` - имя файла
+   - int `size` = 0 - размер массива
+   - int `user_choise` - выбор пользователем команды
+   - int `w_or_a` - режим открытия файла
+   - char `name_product[20]` - имя поля name
+   - int `field` - выбор поля
+   - char `s_element[20]` - строка из структуры
+   - int `i_element` - число из структуры
+   - float `f_element` - дробь из структуры
+6. Начало цикла do-while с условием продолжения (user_choise != 0)
+7. switch(`user_choise`)
+8. case 1:
+   - Вывод и ввод данных для `w_or_a` и `fname`
+   - switch(`w_or_a`)
+   - case 1: if ((`ptr_file` = fopen(`fname`, "wt")) == NULL) { printf("Ошибка открытия файла\n"); return -1; } break; - открытие файла в режиме "wt" с проверкой открытия
+   - case 2: if ((`ptr_file` = fopen(`fname`, "at")) == NULL) { printf("Ошибка открытия файла\n"); return -1; } break; - открытие файла в режиме "at" с проверкой открытия
+   - default: printf("Такой команды нет"); return -1;
+   - Конец внутреннего switch
+   - Вывод и ввод данных для `size`
+   - Вызов fill_prod_array(`ptr_file`, `products`, `size`)
+   - Функция заполняет структуру данными пользователя и сохраняет в файл
+   - Принимает FILE* `user_file`, product_t* `prod_struct`, int `size` - указатель на файл, указатель на структуру, размер массива
+   - Закрытие файла
+   - `ptr_file` = NULL
+9. case 2:
+   - Вывод и ввод для `fname`
+   - if ((`ptr_file` = fopen(`fname`, "rt")) == NULL) { printf("Ошибка открытия файла\n"); return -1; } - открытие файла в режиме "rt" с проверкой открытия
+   - `size` = read_file(`ptr_file`, `products`)
+   - Функция считывает файл и записывает данные в поля структуры
+   - Принимает FILE* `ptr_file`, product_t* `prod_struct` - указатель на файл, указатель на структуру
+   - Возвращает `count` - размер массива
+   - Закрытие файла
+   - `ptr_file` = NULL
+10. case 3:
+   - if (`size` == 0) { printf("Сначала загрузите файл или сделайте запись в файл\n"); break; } - проверка на наличие созданного пользователем массива
+   - Вывод и ввод данных для `name_product`
+   - change_note(`products`, `name_product`, `size`)
+   - Функция находит запись по строке и изменяет ее данными пользователя
+   - Принимает product_t* `prod_struct`, char* `name`, int `size` - указатель на структуру, поле `name`, размер
+   - Возвращает void
+11. case 4:
+   - if (`size` == 0) { printf("Сначала загрузите файл или сделайте запись в файл\n"); break; } - проверка на наличие созданного пользователем массива
+   - Вывод
+   - switch(`field`)
+   - case 1: ввод данных для `field`, вызов find_note_string(`products`, `field`, `s_element`, `size`)
+   - case 2: ввод данных для `field`, вызов find_note_string(`products`, `field`, `s_element`, `size`)
+   - case 3: ввод данных для `field`, вызов find_note_string(`products`, `field`, `s_element`, `size`)
+   - case 4: ввод данных для `field`, вызов find_note_float(`products`, `field`, `f_element`, `size`)
+   - case 5: ввод данных для `field`, вызов find_note_int(`products`, `field`, `i_element`, `size`)
+   - default: printf("Такого поля нет\n")
+   - Функция find_note_string() находит запись по заданному полю и значению и выводит ее в консоль
+   - Принимает product_t* `prod_struct`, int `field`, char* `user_string`, int `size` - указатель на структуру, поле, строку пользователя, размер
+   - Возвращает void
+   - Функция find_note_int() находит запись по заданному полю и значению и выводит ее в консоль
+   - Принимает product_t* `prod_struct`, int `field`, int `user_num`, int `size` - указатель на структуру, поле, число пользователя, размер
+   - Возвращает void
+   - Функция find_note_float() находит запись по заданному полю и значению и выводит ее в консоль
+   - Принимает product_t* `prod_struct`, int `field`, float `user_price`, int `size` - указатель на структуру, поле, дробь пользователя, размер
+   - Возвращает void
+   - Конец внутреннего switch
+12. case 5:
+   - if (`size` == 0) { printf("Сначала загрузите файл или сделайте запись в файл\n"); break; } - проверка на наличие созданного пользователем массива
+   - Вывод и ввод для `field`
+   - switch(field)
+   - case 1: sort_string(products, field, size)
+   - case 2: sort_string(products, field, size)
+   - case 3: sort_string(products, field, size)
+   - case 4: sort_int_float(products, field, size)
+   - case 5: sort_int_float(products, field, size)
+   - default: вывод данных
+   - Функция sort_string() сортирует массив записей по возрастанию
+   - Принимает product_t* `prod_struct`, int `field`, int `size` - указатель на структуру, поле, размер массива
+   - Возвращает void
+   - Функция sort_int_float() сортирует массив записей по возрастанию
+   - Принимает product_t* `prod_struct`, int `field`, int `size` - указатель на структуру, поле, размер массива
+   - Возвращает void
+   - Конец внутреннего switch
+   - Вывод данных
+13. case 6:
+   - if (`size` == 0) { printf("Сначала загрузите файл или сделайте запись в файл\n"); break; } - проверка на наличие созданного пользователем массива
+   - Вывод и ввод данных для `fname`
+   - if ((ptr_file = fopen(fname, "wt")) == NULL) { printf("Ошибка открытия файла\n"); return -1; } - открытие файла в режиме "wt" с проверкой открытия
+   - save_notes(ptr_file, products, size)
+   - Функция записывает данные из массива записей в файл
+   - Принимает FILE* `ptr_file`, product_t* `prod_struct`, int `size` - указатель на файл, указатель на структуру, размер массива
+   - Возвращает void
+   - ptr_file = NULL
+   - Вывод данных
+14. case 0: Переход на пункт 17
+15. default: Вывод данных
+16. Конец switch
+17. **Конец**
 
 ### Блок-схема
 ![Блок-схема алгоритма](Images/SCHEMA_lab21.png) 
