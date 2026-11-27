@@ -501,7 +501,7 @@ void save_notes(FILE* ptr_file, product_t* prod_struct, int size) {
 ![Скриншот файла prod.txt](Images/prod.txt.png)
 
 ### Новый файл
-![Скриншот файла new_prod.txt](Images/new_prod.txt.png) 
+![Скриншот файла new_prod.txt](Images/new_prod.txt..png) 
 
 ## 4. Информация о разработчике
 
